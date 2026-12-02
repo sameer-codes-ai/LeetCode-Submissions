@@ -11,12 +11,10 @@
 class Solution {
 public:
     ListNode* deleteDuplicates(ListNode* head) {
-        unordered_map<int, int> mp;
         ListNode* t1=head;
         
         while(head!=nullptr && head->next!=nullptr){
-            mp[head->val]++;
-            if(mp[head->next->val]){
+            if(head->val==head->next->val){
                 head->next=head->next->next;
             }else
             head=head->next;
